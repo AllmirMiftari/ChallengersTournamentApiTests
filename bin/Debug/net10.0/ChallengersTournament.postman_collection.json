@@ -1,0 +1,930 @@
+{
+  "info": {
+    "name": "ChallengersTournament API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Full API collection for the ChallengersTournament Management System.\n\n**Setup:**\n1. Set the `baseUrl` variable (default: https://localhost:5001)\n2. Run \"Login (Admin)\" or any login request — the `accessToken` is saved automatically\n3. All authenticated requests use `{{accessToken}}` from the collection variable\n\n**Test credentials (all use Password@123):**\n- Admin: admin@challengers.gg\n- Organizer: luca.ferretti@challengers.gg\n- TeamManager: kai.nakamura@challengers.gg\n- Player: ethan.cross@mail.com"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:5001", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" },
+    { "key": "refreshToken", "value": "", "type": "string" },
+    { "key": "userId", "value": "", "type": "string" },
+    { "key": "gameId", "value": "b0000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "tournamentId", "value": "c0000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "playerId", "value": "d0000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "teamId", "value": "f0000000-0000-0000-0000-000000000001", "type": "string" },
+    { "key": "matchId", "value": "", "type": "string" },
+    { "key": "competitorId", "value": "10000000-0000-0000-0000-000000000001", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"Password@123\",\n  \"role\": \"Player\"\n}"
+            },
+            "description": "Register a new user. Role: Player | Admin | Organizer | TeamManager"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "    pm.collectionVariables.set('refreshToken', body.refreshToken);",
+                  "    pm.collectionVariables.set('userId', body.userId);",
+                  "    console.log('Logged in as:', body.email, '| Role:', body.role);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@challengers.gg\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "description": "Login as Admin. Token is auto-saved to {{accessToken}}."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "    pm.collectionVariables.set('refreshToken', body.refreshToken);",
+                  "    pm.collectionVariables.set('userId', body.userId);",
+                  "    console.log('Logged in as:', body.email, '| Role:', body.role);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Organizer)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"luca.ferretti@challengers.gg\",\n  \"password\": \"Password@123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "    pm.collectionVariables.set('refreshToken', body.refreshToken);",
+                  "    pm.collectionVariables.set('userId', body.userId);",
+                  "    console.log('Logged in as:', body.email, '| Role:', body.role);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (TeamManager)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"kai.nakamura@challengers.gg\",\n  \"password\": \"Password@123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "    pm.collectionVariables.set('refreshToken', body.refreshToken);",
+                  "    pm.collectionVariables.set('userId', body.userId);",
+                  "    console.log('Logged in as:', body.email, '| Role:', body.role);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Player)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ethan.cross@mail.com\",\n  \"password\": \"Password@123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "    pm.collectionVariables.set('refreshToken', body.refreshToken);",
+                  "    pm.collectionVariables.set('userId', body.userId);",
+                  "    console.log('Logged in as:', body.email, '| Role:', body.role);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/refresh", "host": ["{{baseUrl}}"], "path": ["api", "auth", "refresh"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "    pm.collectionVariables.set('refreshToken', body.refreshToken);",
+                  "    console.log('Token refreshed.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoke (Logout)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/revoke", "host": ["{{baseUrl}}"], "path": ["api", "auth", "revoke"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "description": "Revokes the refresh token. Returns 204 on success."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Games",
+      "item": [
+        {
+          "name": "Get All Games",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/games", "host": ["{{baseUrl}}"], "path": ["api", "games"] },
+            "description": "Public. Returns all non-deleted games."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const games = pm.response.json();",
+                  "    if (games.length > 0) {",
+                  "        pm.collectionVariables.set('gameId', games[0].id);",
+                  "        console.log('First gameId saved:', games[0].id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Game by ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/games/{{gameId}}", "host": ["{{baseUrl}}"], "path": ["api", "games", "{{gameId}}"] }
+          }
+        },
+        {
+          "name": "Create Game",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/games", "host": ["{{baseUrl}}"], "path": ["api", "games"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Counter-Strike 2\",\n  \"type\": \"Team\",\n  \"genre\": \"Fps\"\n}"
+            },
+            "description": "Admin only. Type: Solo | Team. Genre: Moba | Fps | Tps | Strategy | BattleRoyale"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('gameId', body.id);",
+                  "    console.log('Created gameId:', body.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Game",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/games/{{gameId}}", "host": ["{{baseUrl}}"], "path": ["api", "games", "{{gameId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Counter-Strike 2 Updated\",\n  \"type\": \"Team\",\n  \"genre\": \"Fps\"\n}"
+            },
+            "description": "Admin only."
+          }
+        },
+        {
+          "name": "Delete Game",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/games/{{gameId}}", "host": ["{{baseUrl}}"], "path": ["api", "games", "{{gameId}}"] },
+            "description": "Admin only. Returns 409 if the game has active tournaments."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tournaments",
+      "item": [
+        {
+          "name": "Get All Tournaments",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/tournaments?page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tournaments"],
+              "query": [
+                { "key": "status", "value": "Upcoming", "disabled": true },
+                { "key": "type", "value": "Team", "disabled": true },
+                { "key": "gameId", "value": "{{gameId}}", "disabled": true },
+                { "key": "search", "value": "valorant", "disabled": true },
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            },
+            "description": "Public. Paginated. Uncomment query params to filter."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    if (body.items && body.items.length > 0) {",
+                  "        pm.collectionVariables.set('tournamentId', body.items[0].id);",
+                  "        console.log('First tournamentId saved:', body.items[0].id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Tournament by ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tournaments/{{tournamentId}}", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "{{tournamentId}}"] },
+            "description": "Public. Returns full details including participants."
+          }
+        },
+        {
+          "name": "Get My Tournaments",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tournaments/my", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "my"] },
+            "description": "JWT required. Returns tournaments created by the logged-in user."
+          }
+        },
+        {
+          "name": "Create Tournament",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/tournaments", "host": ["{{baseUrl}}"], "path": ["api", "tournaments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Summer Cup 2026\",\n  \"description\": \"An exciting summer tournament.\",\n  \"maxTeams\": 8,\n  \"maxPlayers\": 40,\n  \"startDate\": \"2026-08-01T14:00:00Z\",\n  \"endDate\": \"2026-08-03T22:00:00Z\",\n  \"gameId\": \"{{gameId}}\",\n  \"type\": \"Team\"\n}"
+            },
+            "description": "Organizer or Admin. endDate must be after startDate."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('tournamentId', body.id);",
+                  "    console.log('Created tournamentId:', body.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Tournament",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/tournaments/{{tournamentId}}", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "{{tournamentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Summer Cup 2026 Updated\",\n  \"description\": \"Updated description.\",\n  \"maxTeams\": 16,\n  \"maxPlayers\": 80,\n  \"startDate\": \"2026-08-01T14:00:00Z\",\n  \"endDate\": \"2026-08-05T22:00:00Z\"\n}"
+            },
+            "description": "Organizer or Admin (creator only). All fields optional."
+          }
+        },
+        {
+          "name": "Update Tournament Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/tournaments/{{tournamentId}}/status", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "{{tournamentId}}", "status"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Ongoing\"\n}"
+            },
+            "description": "Organizer or Admin (creator only). Transitions: Upcoming→Ongoing, Ongoing→Completed, any→Cancelled."
+          }
+        },
+        {
+          "name": "Delete Tournament",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/tournaments/{{tournamentId}}", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "{{tournamentId}}"] },
+            "description": "Organizer or Admin (creator only). Blocked if status is Ongoing."
+          }
+        },
+        {
+          "name": "Get Participants",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tournaments/{{tournamentId}}/participants", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "{{tournamentId}}", "participants"] },
+            "description": "Public. Returns list of CompetitorDto (each has an id = competitorId)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const participants = pm.response.json();",
+                  "    if (participants.length > 0) {",
+                  "        pm.collectionVariables.set('competitorId', participants[0].id);",
+                  "        console.log('First competitorId saved:', participants[0].id, '| Type:', participants[0].type);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register Participant",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/tournaments/{{tournamentId}}/participants/{{competitorId}}", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "{{tournamentId}}", "participants", "{{competitorId}}"] },
+            "description": "JWT required. Tournament must be Upcoming and below capacity. Use competitorId (not playerId/teamId)."
+          }
+        },
+        {
+          "name": "Unregister Participant",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/tournaments/{{tournamentId}}/participants/{{competitorId}}", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "{{tournamentId}}", "participants", "{{competitorId}}"] },
+            "description": "JWT required. Only while tournament is Upcoming."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Players",
+      "item": [
+        {
+          "name": "Get Players by Tournament",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/players/tournament/{{tournamentId}}", "host": ["{{baseUrl}}"], "path": ["api", "players", "tournament", "{{tournamentId}}"] },
+            "description": "Public. All players in a tournament."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const players = pm.response.json();",
+                  "    if (players.length > 0) {",
+                  "        pm.collectionVariables.set('playerId', players[0].id);",
+                  "        console.log('First playerId saved:', players[0].id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Player by ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/players/{{playerId}}", "host": ["{{baseUrl}}"], "path": ["api", "players", "{{playerId}}"] },
+            "description": "Public. Full profile with stats and achievements."
+          }
+        },
+        {
+          "name": "Get Player Stats",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/players/{{playerId}}/stats", "host": ["{{baseUrl}}"], "path": ["api", "players", "{{playerId}}", "stats"] },
+            "description": "Public. Returns stats only."
+          }
+        },
+        {
+          "name": "Create Player",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/players", "host": ["{{baseUrl}}"], "path": ["api", "players"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Smith\",\n  \"gameName\": \"QueenAce99\",\n  \"country\": \"Germany\",\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"teamId\": null\n}"
+            },
+            "description": "JWT required. gameName must be unique within the tournament. A competitor record is auto-created."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('playerId', body.id);",
+                  "    console.log('Created playerId:', body.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Player",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/players/{{playerId}}", "host": ["{{baseUrl}}"], "path": ["api", "players", "{{playerId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Updated\",\n  \"gameName\": \"QueenAce99\",\n  \"country\": \"France\",\n  \"active\": true\n}"
+            },
+            "description": "JWT required (owner only). All fields optional."
+          }
+        },
+        {
+          "name": "Delete Player",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/players/{{playerId}}", "host": ["{{baseUrl}}"], "path": ["api", "players", "{{playerId}}"] },
+            "description": "JWT required (owner only). Soft-delete."
+          }
+        },
+        {
+          "name": "Add Player Achievement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/players/{{playerId}}/achievements", "host": ["{{baseUrl}}"], "path": ["api", "players", "{{playerId}}", "achievements"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"MVP of the Tournament\",\n  \"description\": \"Top performer across all matches.\",\n  \"achievedAt\": \"2026-08-03T22:00:00Z\"\n}"
+            },
+            "description": "Organizer or Admin only."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        {
+          "name": "Get Teams by Tournament",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/teams/tournament/{{tournamentId}}", "host": ["{{baseUrl}}"], "path": ["api", "teams", "tournament", "{{tournamentId}}"] },
+            "description": "Public."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const teams = pm.response.json();",
+                  "    if (teams.length > 0) {",
+                  "        pm.collectionVariables.set('teamId', teams[0].id);",
+                  "        console.log('First teamId saved:', teams[0].id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Team by ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/teams/{{teamId}}", "host": ["{{baseUrl}}"], "path": ["api", "teams", "{{teamId}}"] },
+            "description": "Public. Full detail with players, stats, achievements."
+          }
+        },
+        {
+          "name": "Get Team Stats",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/teams/{{teamId}}/stats", "host": ["{{baseUrl}}"], "path": ["api", "teams", "{{teamId}}", "stats"] },
+            "description": "Public."
+          }
+        },
+        {
+          "name": "Create Team",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/teams", "host": ["{{baseUrl}}"], "path": ["api", "teams"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alpha Squad\",\n  \"numberOfPlayers\": 5,\n  \"tournamentId\": \"{{tournamentId}}\"\n}"
+            },
+            "description": "TeamManager or Admin. numberOfPlayers: 1-5. Name must be unique in the tournament."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('teamId', body.id);",
+                  "    console.log('Created teamId:', body.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Team",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/teams/{{teamId}}", "host": ["{{baseUrl}}"], "path": ["api", "teams", "{{teamId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alpha Squad Updated\",\n  \"numberOfPlayers\": 4\n}"
+            },
+            "description": "TeamManager or Admin (manager only). Cannot reduce numberOfPlayers below current roster size."
+          }
+        },
+        {
+          "name": "Delete Team",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/teams/{{teamId}}", "host": ["{{baseUrl}}"], "path": ["api", "teams", "{{teamId}}"] },
+            "description": "TeamManager or Admin (manager only). Soft-delete."
+          }
+        },
+        {
+          "name": "Add Player to Team",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/teams/{{teamId}}/players", "host": ["{{baseUrl}}"], "path": ["api", "teams", "{{teamId}}", "players"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerId\": \"{{playerId}}\"\n}"
+            },
+            "description": "TeamManager or Admin (manager only). Player must be in the same tournament and not already on a team."
+          }
+        },
+        {
+          "name": "Remove Player from Team",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/teams/{{teamId}}/players/{{playerId}}", "host": ["{{baseUrl}}"], "path": ["api", "teams", "{{teamId}}", "players", "{{playerId}}"] },
+            "description": "TeamManager or Admin (manager only)."
+          }
+        },
+        {
+          "name": "Add Team Achievement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/teams/{{teamId}}/achievements", "host": ["{{baseUrl}}"], "path": ["api", "teams", "{{teamId}}", "achievements"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Spring Champions 2026\",\n  \"description\": \"Undefeated throughout the tournament.\",\n  \"achievedAt\": \"2026-08-03T22:00:00Z\"\n}"
+            },
+            "description": "Organizer or Admin only."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches",
+      "item": [
+        {
+          "name": "Get Matches by Tournament",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/matches/tournament/{{tournamentId}}", "host": ["{{baseUrl}}"], "path": ["api", "matches", "tournament", "{{tournamentId}}"] },
+            "description": "Public. Ordered by scheduled time."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const matches = pm.response.json();",
+                  "    if (matches.length > 0) {",
+                  "        pm.collectionVariables.set('matchId', matches[0].id);",
+                  "        console.log('First matchId saved:', matches[0].id, '| Status:', matches[0].status);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Match by ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/matches/{{matchId}}", "host": ["{{baseUrl}}"], "path": ["api", "matches", "{{matchId}}"] },
+            "description": "Public. Includes result if available."
+          }
+        },
+        {
+          "name": "Get Upcoming Matches",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/matches/upcoming?count=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "matches", "upcoming"],
+              "query": [{ "key": "count", "value": "10" }]
+            },
+            "description": "Public. Returns next N scheduled matches."
+          }
+        },
+        {
+          "name": "Create Match",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/matches", "host": ["{{baseUrl}}"], "path": ["api", "matches"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"competitor1Id\": \"10000000-0000-0000-0000-000000000001\",\n  \"competitor2Id\": \"10000000-0000-0000-0000-000000000002\",\n  \"scheduledTime\": \"2026-08-02T15:00:00Z\"\n}"
+            },
+            "description": "Organizer or Admin. Use competitorIds (not player/team IDs). competitor1Id must differ from competitor2Id."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('matchId', body.id);",
+                  "    console.log('Created matchId:', body.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Match Status → Live",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/matches/{{matchId}}/status", "host": ["{{baseUrl}}"], "path": ["api", "matches", "{{matchId}}", "status"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Live\"\n}"
+            },
+            "description": "Organizer or Admin. Scheduled → Live → Finished (one-way only)."
+          }
+        },
+        {
+          "name": "Update Match Status → Finished",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/matches/{{matchId}}/status", "host": ["{{baseUrl}}"], "path": ["api", "matches", "{{matchId}}", "status"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Finished\"\n}"
+            },
+            "description": "Organizer or Admin. Must be Live first."
+          }
+        },
+        {
+          "name": "Record Match Result",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/matches/results", "host": ["{{baseUrl}}"], "path": ["api", "matches", "results"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matchId\": \"{{matchId}}\",\n  \"competitor1Score\": 13,\n  \"competitor2Score\": 7\n}"
+            },
+            "description": "Organizer or Admin. Match must be Finished. Can only record once. Scores: 0-1000."
+          }
+        },
+        {
+          "name": "Declare Match Winner",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/matches/{{matchId}}/winner", "host": ["{{baseUrl}}"], "path": ["api", "matches", "{{matchId}}", "winner"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"winnerCompetitorId\": \"{{competitorId}}\"\n}"
+            },
+            "description": "Organizer or Admin. Match must be Finished. Triggers automatic leaderboard update (Win = +3 pts)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leaderboard",
+      "item": [
+        {
+          "name": "Get Leaderboard",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/leaderboard/tournament/{{tournamentId}}", "host": ["{{baseUrl}}"], "path": ["api", "leaderboard", "tournament", "{{tournamentId}}"] },
+            "description": "Public. Full leaderboard sorted by rank. Win = 3 pts, Loss = 0 pts."
+          }
+        },
+        {
+          "name": "Get Top N Entries",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/leaderboard/tournament/{{tournamentId}}/top?count=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "leaderboard", "tournament", "{{tournamentId}}", "top"],
+              "query": [{ "key": "count", "value": "5" }]
+            },
+            "description": "Public. Top N entries sorted by rank."
+          }
+        },
+        {
+          "name": "Initialize Leaderboard",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/leaderboard/tournament/{{tournamentId}}/initialize", "host": ["{{baseUrl}}"], "path": ["api", "leaderboard", "tournament", "{{tournamentId}}", "initialize"] },
+            "description": "Organizer or Admin. Leaderboard is auto-created on tournament creation, so this is rarely needed."
+          }
+        },
+        {
+          "name": "Recalculate Leaderboard",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/leaderboard/tournament/{{tournamentId}}/recalculate", "host": ["{{baseUrl}}"], "path": ["api", "leaderboard", "tournament", "{{tournamentId}}", "recalculate"] },
+            "description": "Organizer or Admin. Rebuilds all ranks from full match history."
+          }
+        }
+      ]
+    },
+    {
+      "name": "--- Seeded Data IDs ---",
+      "item": [
+        {
+          "name": "Load Valorant Tournament (Solo/Completed)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tournaments/c0000000-0000-0000-0000-000000000001", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "c0000000-0000-0000-0000-000000000001"] },
+            "description": "Valorant Spring Showdown 2026 — Completed, Solo tournament. 4 players, full match history."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('tournamentId', 'c0000000-0000-0000-0000-000000000001');",
+                  "    console.log('Valorant tournament loaded.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Load LoL Tournament (Team/Ongoing)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tournaments/c0000000-0000-0000-0000-000000000002", "host": ["{{baseUrl}}"], "path": ["api", "tournaments", "c0000000-0000-0000-0000-000000000002"] },
+            "description": "LoL Team Clash — Spring 2026. Ongoing, Team tournament. 2 teams."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('tournamentId', 'c0000000-0000-0000-0000-000000000002');",
+                  "    console.log('LoL tournament loaded.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Quick-load helpers that set {{tournamentId}} to seeded values for exploring existing data."
+    }
+  ]
+}

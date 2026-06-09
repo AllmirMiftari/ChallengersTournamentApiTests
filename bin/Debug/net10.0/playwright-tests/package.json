@@ -1,0 +1,21 @@
+{
+  "name": "challengers-tournament-api-tests",
+  "version": "1.0.0",
+  "description": "Playwright API tests for ChallengersTournament API",
+  "scripts": {
+    "test": "playwright test",
+    "test:auth": "playwright test tests/auth.spec.ts",
+    "test:games": "playwright test tests/games.spec.ts",
+    "test:tournaments": "playwright test tests/tournaments.spec.ts",
+    "test:players": "playwright test tests/players.spec.ts",
+    "test:teams": "playwright test tests/teams.spec.ts",
+    "test:matches": "playwright test tests/matches.spec.ts",
+    "test:leaderboard": "playwright test tests/leaderboard.spec.ts",
+    "test:e2e": "playwright test tests/e2e/",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "typescript": "^5.4.0"
+  }
+}
